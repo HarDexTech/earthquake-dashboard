@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #10141c;
+  --card: #1a2029;
+  --border: #2c3542;
+  --text: #eef1f5;
+  --muted: #98a2b3;
+  --primary: #f0b429;
+  --mag-1: #2fc4d6;
+  --mag-2: #3ecf8e;
+  --mag-3: #e5d24a;
+  --mag-4: #f0913a;
+  --mag-5: #e8563f;
+  --mag-6: #c0392b;
+  --radius: 4px;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@theme {
+  --color-bgcolor: #10141c;
+  --color-card: #1a2029;
+  --color-border: #2c3542;
+  --color-textcolor: #eef1f5;
+  --color-muted: #98a2b3;
+  --color-primary: #f0b429;
+  --color-mag-1: #2fc4d6;
+  --color-mag-2: #3ecf8e;
+  --color-mag-3: #e5d24a;
+  --color-mag-4: #f0913a;
+  --color-mag-5: #e8563f;
+  --color-mag-6: #c0392b;
+  --radius: 4px;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  text-align: left;
+  font-weight: 400;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 0.7rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.chip {
+  display: inline-flex;
+  min-width: 3rem;
+  justify-content: center;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-family: var(--display);
+}
+.scroll {
+  overflow: auto;
+  max-height: 34rem;
+  scrollbar-width: none;
+}
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* loader */
+.loader {
+  width: 45px;
+  aspect-ratio: 1;
+  --c: no-repeat linear-gradient(var(--text) calc(50% - 10px),#0000 0 calc(50% + 10px),var(--text) 0);
+  background: 
+    var(--c) 0%   100%,
+    var(--c) 50%  100%,
+    var(--c) 100% 100%;
+  background-size: 20% calc(200% + 20px);
+  animation:l4 1s infinite linear;
+  transform: translate(50vw, 100px);
+}
+@keyframes l4 {
+    33%  {background-position: 0% 50%,50% 100%,100% 100%}
+    50%  {background-position: 0%  0%,50%  50%,100% 100%}
+    66%  {background-position: 0%  0%,50%   0%,100%  50%}
+    100% {background-position: 0%  0%,50%   0%,100%   0%}
+}
+button{
+  cursor: pointer;
+}
