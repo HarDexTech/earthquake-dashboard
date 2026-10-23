@@ -34,6 +34,7 @@
   --radius: 4px;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --breakpoint-xs: 541px;
 }
 
 body {
@@ -47,9 +48,11 @@ table {
   font-size: 0.85rem;
 }
 
-* {
-  box-sizing: border-box;
-  border-color: var(--border);
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
 }
 thead th {
   position: sticky;
@@ -68,19 +71,22 @@ tbody td {
   padding: 0.7rem 1.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
-.chip {
-  display: inline-flex;
-  min-width: 3rem;
-  justify-content: center;
-  padding: 0.2rem 0.45rem;
-  border: 1px solid currentColor;
-  border-radius: 3px;
-  font-family: var(--display);
+@layer components {
+  .chip {
+    display: inline-flex;
+    min-width: 3rem;
+    justify-content: center;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-family: var(--display);
+  }
 }
 .scroll {
   overflow: auto;
   max-height: 34rem;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: white var(--border);
 }
 .panel-head {
   display: flex;
@@ -95,21 +101,106 @@ tbody td {
 .loader {
   width: 45px;
   aspect-ratio: 1;
-  --c: no-repeat linear-gradient(var(--text) calc(50% - 10px),#0000 0 calc(50% + 10px),var(--text) 0);
-  background: 
-    var(--c) 0%   100%,
-    var(--c) 50%  100%,
+  --c: no-repeat
+    linear-gradient(
+      var(--text) calc(50% - 10px),
+      #0000 0 calc(50% + 10px),
+      var(--text) 0
+    );
+  background:
+    var(--c) 0% 100%,
+    var(--c) 50% 100%,
     var(--c) 100% 100%;
   background-size: 20% calc(200% + 20px);
-  animation:l4 1s infinite linear;
+  animation: l4 1s infinite linear;
   transform: translate(50vw, 100px);
 }
 @keyframes l4 {
-    33%  {background-position: 0% 50%,50% 100%,100% 100%}
-    50%  {background-position: 0%  0%,50%  50%,100% 100%}
-    66%  {background-position: 0%  0%,50%   0%,100%  50%}
-    100% {background-position: 0%  0%,50%   0%,100%   0%}
+  33% {
+    background-position:
+      0% 50%,
+      50% 100%,
+      100% 100%;
+  }
+  50% {
+    background-position:
+      0% 0%,
+      50% 50%,
+      100% 100%;
+  }
+  66% {
+    background-position:
+      0% 0%,
+      50% 0%,
+      100% 50%;
+  }
+  100% {
+    background-position:
+      0% 0%,
+      50% 0%,
+      100% 0%;
+  }
 }
-button{
+button {
+  font: inherit;
+  font-size: 0.8rem;
   cursor: pointer;
+  border-radius: var(--radius);
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  transition: all 2ms ease-in-out;
+}
+button.primary {
+  background: var(--primary);
+  color: #1c1403;
+  border-color: var(--primary);
+  font-weight: 500;
+}
+label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+input[type="date"],
+select {
+  width: 100%;
+  background: #131924;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.6rem;
+  font: inherit;
+  font-size: 0.85rem;
+}
+button:hover{
+  filter: opacity(0.95);
+  transform: scale(0.97);
+}
+button:active{
+  transform: scale(1.01);
+}
+/* Targets the calendar icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1); /* Inverts the icon color (e.g., black to white) */
+  cursor: pointer;
+}
+.panel {
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: var(--radius);
+}
+.bar {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+}
+.stats {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
 }

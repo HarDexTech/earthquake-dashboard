@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export default function useEarthQuake({ startTime, endTime }) {
+export default function useEarthQuake({ startTime, endTime, mag = 2.0 }) {
   const [data, setData] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -13,7 +13,7 @@ export default function useEarthQuake({ startTime, endTime }) {
       try {
         const url =
           `https://earthquake.usgs.gov/fdsnws/event/1/query` +
-          `?format=geojson&starttime=${startTime}&endtime=${endTime}`;
+          `?format=geojson&starttime=${startTime}&endtime=${endTime}&minmagnitude=${mag}`;
 
         const response = await fetch(url);
 
@@ -42,7 +42,7 @@ export default function useEarthQuake({ startTime, endTime }) {
     }
 
     fetchEarthquakes();
-  }, [startTime, endTime]);
+  }, [startTime, endTime, mag]); // only refetches if any of these parameters changes
 
   return { data, error, loading, setError };
 }
